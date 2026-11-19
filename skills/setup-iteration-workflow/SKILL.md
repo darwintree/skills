@@ -1,36 +1,80 @@
 ---
 name: setup-iteration-workflow
-description: Set up a project-local iteration workflow for an empty or existing project, with configurable Spec scope, templates, paths, and optional design-detail documents. Use when asked to initialize or reconfigure this workflow.
+description: "Set up or reconfigure a project-local iteration workflow (Spec scope, templates, paths, and optional design details)."
+disable-model-invocation: true
 ---
 
 # Setup Iteration Workflow
 
-Install a fixed `grilling → faithful Bundle → implementation → faithful absorption` workflow. Formal Specs hold only solidified, confirmed invariants and constraints within the project's chosen scope; omitted designs and implementations remain freely replaceable. Configure each project's Spec scope and template freely—it may use invariants, contracts, user stories, or another structure. This skill sets up the workflow, not the product's first iteration.
+Scaffold a project-local `grilling → faithful Bundle → implementation → faithful absorption` workflow:
 
-## Establish project choices
+- **Iteration workflow**: `docs/agents/iteration-workflow.md` governing Spec authority, grilling closure, Bundle structure, and faithful absorption
+- **Templates & index**: project-selected Spec template, change template, optional design template, and Spec index
+- **Project-local skills**: bundled `grilling` and `record-grill-trace` bound to the project workflow path
+- **Instruction pointer**: a concise entry in `CLAUDE.md` or `AGENTS.md`
 
-Read the target project's instructions, existing workflow documents, templates, and local skills. Inspect enough of an existing project to identify conventions; an empty project needs no inferred technology or product requirements.
+Formal Specs hold only solidified, confirmed invariants and constraints within the project's chosen scope; omitted designs and implementations remain freely replaceable. Each project chooses its own Spec format freely (invariants, contracts, user stories, or a custom structure). This skill sets up the workflow, not the product's first iteration.
 
-Resolve these project-level choices from explicit input and existing documents, then ask only for missing choices. Offer these defaults together:
+This is a prompt-driven setup skill, not a deterministic script. Explore, present what you found, confirm drafts with the user, then write.
 
-- Spec content scope: solidified, confirmed invariants and external/cross-module contracts (a selectable default, not a universal definition of Spec). Establish both what belongs in Specs and what stays freely replaceable outside Specs.
-- Spec root: `docs/spec/`; Bundle root: `docs/spec/changes/`; workflow: `docs/agents/iteration-workflow.md`; non-Spec discussions: `docs/traces/discussion/`.
-- Formal Spec template: the bundled default Spec template, the bundled ID-numbered invariants preset, or any user-supplied template or structure. Do not impose a fixed format; adapt the workflow to the project's chosen template and headings.
-- Change expression: adapt additions, modifications, and removals to the selected Spec template, separated from non-Spec iteration planning and replaceable design.
-- Optional design details: off, the bundled `shape.md` preset, or a custom filename and format. When enabled, establish what confirmed design choices belong there; creation is conditional on an iteration producing such choices.
+## Process
 
-Reuse known choices on reruns. For actual conflicts with existing content, show the conflicting rules and resolve them with the user before replacement. Update the existing workflow in place and preserve unrelated instructions and skills. Do not infer authorization to replace unrelated files from a setup request.
+### 1. Explore
 
-## Install
+Inspect the target repo before asking anything. Read whatever exists; do not assume:
 
-Use the assets relative to this SKILL.md; no personal skill installation is required.
+- `CLAUDE.md` and `AGENTS.md` at the repo root: which exists? Is there already an iteration-workflow entry or an `## Agent skills` section?
+- `docs/agents/`: does an iteration workflow document already exist?
+- `docs/spec/`: existing Spec index, formal Specs, templates (`spec-template.md`, `change-template.md`, optional design template), and `changes/`?
+- `.agents/skills/`: are `grilling` and `record-grill-trace` already installed?
+- Existing requirements, status, or discussion docs (e.g. `docs/requirements.md`, `docs/features.md`, `docs/traces/discussion/`, issue-tracker config) so non-Spec routing aligns with the repo without replacing unrelated files.
 
-1. Adapt [the workflow asset](assets/iteration-workflow.md) to the resolved choices. Its project settings are the authority for paths, scope, template locations, and optional design details; substitute project paths in links and installed skill pointers. Preserve the lifecycle, the grilling two-bucket confirmation rule, and faithful absorption rules while adapting the Spec and delta wording to the project's chosen model.
-2. Save the selected formal Spec and change templates in the project, using [the default Spec template](assets/spec-template.md) (or [the ID-numbered invariants preset](assets/spec-template-invariants.md) when selected) and [change template](assets/change-template.md) as defaults. For shape, use [the shape preset](assets/shape-template.md); for custom design details, produce the chosen template. Omit a design template when disabled.
-3. Install the bundled `grilling` and `record-grill-trace` directories from `assets/skills/` into the project's `.agents/skills/`, reusing matching installed versions. Bind each skill's workflow pointer to the actual project workflow path. The project must be usable without this meta-skill or personal skills afterward.
-4. Add a concise `AGENTS.md` entry pointing to the project workflow: read it before discussing a Spec change, judging Spec impact, drafting or implementing a Bundle, or absorbing completed changes into Specs. Point to the two installed skills at their trigger points. Reuse an existing equivalent entry instead of appending another.
-5. Create or update the Spec index with its content scope (noting that omitted design and implementation stay freely replaceable), template and workflow pointers, and any existing formal Specs. Leave an empty project's business index empty; do not fabricate business Specs or example Bundles. Existing code without Specs is baselined only when a later iteration touches that scope.
+An empty project needs no inferred technology or product requirements.
 
-If the user selects OpenSpec-specific validation, use an available matching tool only after checking its format compatibility; report a missing dependency rather than assuming it exists. The core workflow requires no format-specific CLI.
+### 2. Present findings and ask
 
-Finish by reporting the installed paths and resolved project choices. Setup excludes GitHub, PRs, test commands, compatibility skills, domain/ADR workflows, post-hoc implementation audit traces (e.g. `trace-implementation-decisions`), and simulated iteration checks.
+Summarize what is present and what is missing. Reuse known choices on reruns and skip items exploration already settled. For actual conflicts with existing workflow rules, show the conflicting rules before proposing replacement.
+
+Present only the missing branching choices **together in one round**, leading each with its recommended default (add a one-line explainer only where a choice genuinely branches):
+
+- **Spec content scope** *(recommended: solidified, confirmed invariants and external/cross-module contracts; omitted designs, implementations, and rollout coverage remain freely replaceable)*. This is a selectable default, not a universal definition of Spec.
+- **Formal Spec template** *(recommended: [bundled default Spec template](assets/spec-template.md); also includes the [ID-numbered invariants preset](assets/spec-template-invariants.md), or any user-supplied template/structure)*. Do not impose a fixed format; adapt the workflow to the chosen template and headings.
+- **Optional design details** *(recommended: off)*: off, the bundled `shape.md` preset, or a custom filename and format. When enabled, establish what confirmed design choices belong there; creation is conditional on an iteration producing such choices.
+- **Instruction file** *(only ask if neither `CLAUDE.md` nor `AGENTS.md` exists)*: ask which one to create; do not pick for the user.
+
+Apply standard paths (`docs/spec/`, `docs/spec/changes/`, `docs/agents/iteration-workflow.md`, `docs/traces/discussion/`) quietly unless the repo already uses other paths or the user specifies overrides. Ask a follow-up round only if the user selects a custom template or custom design-detail format.
+
+### 3. Confirm and edit
+
+Show the user a concise draft of:
+
+- The workflow pointer block to add or update in `CLAUDE.md` / `AGENTS.md`
+- The resolved `## Project settings` and any project-specific adaptations for `docs/agents/iteration-workflow.md`
+- The selected formal Spec template, change template, and optional design template (when enabled)
+
+Let them edit before writing.
+
+### 4. Write
+
+**Pick the instruction file to edit:**
+
+- If `CLAUDE.md` exists, edit it.
+- Else if `AGENTS.md` exists, edit it.
+- If neither exists, create the one the user chose in step 2.
+
+Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa). Update any existing workflow entry in-place without overwriting surrounding sections; if an `## Agent skills` section already exists, nest the pointer cleanly there rather than creating a duplicate block. The pointer should direct agents to read the workflow before discussing a Spec change, judging Spec impact, drafting or implementing a Bundle, or absorbing completed changes into Specs, and name `grilling` and `record-grill-trace` at their trigger points.
+
+Then write the workflow files using assets relative to this `SKILL.md` (no personal skill installation required afterward):
+
+1. Adapt [the workflow asset](assets/iteration-workflow.md) to the resolved choices. Its `## Project settings` is the authority for paths, scope, template locations, and optional design details; substitute project paths in links and skill pointers. Preserve the lifecycle, grilling two-bucket confirmation, and faithful absorption rules while adapting Spec and delta wording to the project's chosen model.
+2. Save the selected formal Spec template ([default](assets/spec-template.md), [ID-numbered invariants preset](assets/spec-template-invariants.md), or custom) and [change template](assets/change-template.md) (keeping Spec changes separated from non-Spec iteration planning). For shape, use [the shape preset](assets/shape-template.md); for custom design details, write the chosen template; omit a design template when disabled.
+3. Install bundled `grilling` and `record-grill-trace` directories from `assets/skills/` into `.agents/skills/`, reusing matching installed versions and binding each skill's workflow pointer to the actual project workflow path.
+4. Create or update the Spec index (`docs/spec/README.md`) with its content scope (noting that omitted design and implementation remain freely replaceable), template and workflow pointers, and any existing formal Specs. Leave an empty project's business index empty; do not fabricate business Specs or example Bundles. Existing code without Specs is baselined only when a later iteration touches that scope.
+
+Do not infer authorization to replace unrelated instructions, docs, or skills. If the user selects OpenSpec-specific validation, use a matching CLI only after checking format compatibility and report a missing dependency rather than assuming it exists; the core workflow requires no format-specific CLI.
+
+Setup excludes GitHub, PRs, test commands, compatibility skills, domain/ADR workflows, post-hoc implementation audit traces (e.g. `trace-implementation-decisions`), and simulated iteration checks.
+
+### 5. Done
+
+Report the installed/updated paths and resolved project choices. State that `grilling` and `record-grill-trace` now read from the installed workflow document, and remind the user they can edit the workflow and templates directly later—re-running this skill is only needed to switch Spec models or reconfigure from scratch.
