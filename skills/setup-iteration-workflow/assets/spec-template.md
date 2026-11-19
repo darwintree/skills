@@ -1,13 +1,15 @@
-# <Spec name>
+# <Spec Name>
 
-## Contract
+> Records only confirmed, solidified invariants and constraints. Omitted designs, implementations, and rollout coverage remain freely replaceable.
 
-Describe the provided behavior, consumers, inputs and results within this Spec's scope. Reference canonical code or schemas for exact shapes where sufficient.
+## Scope & Invariants
 
-## Semantics
+State the enduring rules, contracts, and hard constraints within this Spec's scope. Keep each rule concise and independently verifiable.
 
-Describe business meaning, state rules, constraints and failure behavior needed to use or implement the contract.
+## Prohibitions & Failure Boundaries
 
-## Guarantees
+State explicitly confirmed prohibitions and required failure behavior. Omit temporary deferrals, rollout gaps, and replaceable implementation choices.
 
-Describe enduring guarantees and boundaries. Keep current implemented content here; background decisions and change history belong in the Bundle.
+## Related Constraints
+
+Reference other formal Specs rather than duplicating rules across files.
